@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>MediVision AI | Prediction Result</title>
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <style>
+
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+            font-family:Arial, Helvetica, sans-serif;
+        }
+
+        body{
+            background:#f4f8fc;
+        }
+
+        header{
+            background:#003366;
+            color:white;
+            text-align:center;
+            padding:20px;
+        }
+
+        .container{
+            width:90%;
+            max-width:900px;
+            margin:40px auto;
+            background:white;
+            padding:30px;
+            border-radius:10px;
+            box-shadow:0 5px 15px rgba(0,0,0,.15);
+        }
+
+        h2{
+            color:#003366;
+            text-align:center;
+            margin-bottom:25px;
+        }
+
+        .report{
+            margin-top:20px;
+        }
+
+        .report-row{
+            display:flex;
+            justify-content:space-between;
+            padding:15px;
+            border-bottom:1px solid #ddd;
+        }
+
+        .report-row strong{
+            color:#003366;
+        }
+
+        .status{
+            color:green;
+            font-weight:bold;
+        }
+
+        .medicine-list{
+            margin-left:20px;
+            margin-top:10px;
+        }
+
+        .medicine-list li{
+            margin-bottom:8px;
+        }
+
+        .buttons{
+            margin-top:30px;
+            display:flex;
+            gap:15px;
+            justify-content:center;
+            flex-wrap:wrap;
+        }
+
+        button{
+
+            padding:12px 25px;
+
+            border:none;
+
+            border-radius:6px;
+
+            cursor:pointer;
+
+            color:white;
+
+            font-size:16px;
+        }
+
+        .print-btn{
+            background:#0099cc;
+        }
+
+        .download-btn{
+            background:#28a745;
+        }
+
+        .dashboard-btn{
+            background:#003366;
+        }
+
+        button:hover{
+            opacity:.9;
+        }
+
+        footer{
+
+            margin-top:40px;
+
+            background:#003366;
+
+            color:white;
+
+            text-align:center;
+
+            padding:15px;
+        }
+
+        @media(max-width:700px){
+
+            .report-row{
+
+                flex-direction:column;
+
+                gap:8px;
+            }
+
+            .buttons{
+
+                flex-direction:column;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+<header>
+
+    <h1>MediVision AI</h1>
+
+    <p>Smart Disease Detection & Treatment Assistant</p>
+
+</header>
+
+<div class="container">
+
+    <h2>Medical Prediction Report</h2>
+
+    <div class="report">
+
+        <div class="report-row">
+
+            <strong>Patient Name</strong>
+
+            <span id="patientName">John Doe</span>
+
+        </div>
+
+        <div class="report-row">
+
+            <strong>Age</strong>
+
+            <span>25 Years</span>
+
+        </div>
+
+        <div class="report-row">
+
+            <strong>Gender</strong>
+
+            <span>Male</span>
+
+        </div>
+
+        <div class="report-row">
+
+            <strong>Main Symptom</strong>
+
+            <span>Fever</span>
+
+        </div>
+
+        <div class="report-row">
+
+            <strong>Predicted Disease</strong>
+
+            <span class="status">Possible Viral Fever</span>
+
+        </div>
+
+        <div class="report-row">
+
+            <strong>Prediction Accuracy</strong>
+
+            <span>95%</span>
+
+        </div>
+
+        <div class="report-row">
+
+            <strong>Recommended Specialist</strong>
+
+            <span>General Physician</span>
+
+        </div>
+
+        <div class="report-row">
+
+            <strong>Suggested Medicines</strong>
+
+            <span>
+
+                <ul class="medicine-list">
+
+                    <li>Paracetamol (Only if prescribed by a doctor)</li>
+
+                    <li>Oral Rehydration Solution (ORS)</li>
+
+                    <li>Vitamin C Supplements</li>
+
+                </ul>
+
+            </span>
+
+        </div>
+
+        <div class="report-row">
+
+            <strong>Precautions</strong>
+
+            <span>
+
+                Drink plenty of water, take adequate rest,
+                eat healthy food, and consult a doctor if symptoms worsen.
+
+            </span>
+
+        </div>
+
+        <div class="report-row">
+
+            <strong>Doctor Advice</strong>
+
+            <span>
+
+                Visit a healthcare professional for a complete examination.
+                Do not rely only on AI predictions.
+
+            </span>
+
+        </div>
+
+    </div>
+
+    <div class="buttons">
+
+        <button class="print-btn" onclick="window.print()">
+
+            <i class="fas fa-print"></i>
+
+            Print Report
+
+        </button>
+
+        <button class="download-btn" onclick="downloadReport()">
+
+            <i class="fas fa-download"></i>
+
+            Download Report
+
+        </button>
+
+        <button class="dashboard-btn"
+                onclick="location.href='dashboard.html'">
+
+            <i class="fas fa-home"></i>
+
+            Dashboard
+
+        </button>
+
+    </div>
+
+</div>
+
+<footer>
+
+    © 2026 MediVision AI | Smart Disease Detection & Treatment Assistant
+
+</footer>
+
+<script>
+
+function downloadReport(){
+
+    alert("PDF download feature will be added when Flask backend is connected.");
+
+}
+
+</script>
+
+</body>
+
+</html>
+
+<form action="/download_report" method="POST">
+
+    <input type="hidden" name="name" value="John Doe">
+
+    <input type="hidden" name="age" value="25">
+
+    <input type="hidden" name="gender" value="Male">
+
+    <input type="hidden" name="symptom" value="Fever">
+
+    <input type="hidden" name="disease" value="Viral Fever">
+
+    <input type="hidden" name="doctor" value="General Physician">
+
+    <input type="hidden" name="advice" value="Take rest and drink plenty of fluids.">
+
+    <button type="submit">
+
+        Download PDF Report
+
+    </button>
+
+</form>

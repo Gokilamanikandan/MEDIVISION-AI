@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>MediVision AI | Dashboard</title>
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <style>
+
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+            font-family:Arial, sans-serif;
+        }
+
+        body{
+            background:#f5f9ff;
+        }
+
+        /* Sidebar */
+
+        .sidebar{
+            position:fixed;
+            left:0;
+            top:0;
+            width:250px;
+            height:100%;
+            background:#003366;
+            color:white;
+            padding-top:20px;
+        }
+
+        .sidebar h2{
+            text-align:center;
+            margin-bottom:30px;
+        }
+
+        .sidebar ul{
+            list-style:none;
+        }
+
+        .sidebar ul li{
+            padding:18px 25px;
+            border-bottom:1px solid rgba(255,255,255,0.1);
+        }
+
+        .sidebar ul li:hover{
+            background:#00509e;
+        }
+
+        .sidebar ul li a{
+            color:white;
+            text-decoration:none;
+            display:block;
+        }
+
+        .sidebar ul li i{
+            margin-right:10px;
+        }
+
+        /* Main Content */
+
+        .main{
+            margin-left:250px;
+            padding:30px;
+        }
+
+        .header{
+            background:white;
+            padding:20px;
+            border-radius:10px;
+            box-shadow:0 4px 10px rgba(0,0,0,0.1);
+            margin-bottom:25px;
+        }
+
+        .header h1{
+            color:#003366;
+        }
+
+        .header p{
+            color:#666;
+            margin-top:8px;
+        }
+
+        /* Cards */
+
+        .cards{
+            display:grid;
+            grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+            gap:20px;
+            margin-bottom:30px;
+        }
+
+        .card{
+            background:white;
+            border-radius:12px;
+            padding:25px;
+            text-align:center;
+            box-shadow:0 5px 15px rgba(0,0,0,.1);
+            transition:0.3s;
+        }
+
+        .card:hover{
+            transform:translateY(-8px);
+        }
+
+        .card i{
+            font-size:45px;
+            color:#0099cc;
+            margin-bottom:15px;
+        }
+
+        .card h3{
+            color:#003366;
+            margin-bottom:10px;
+        }
+
+        .card p{
+            color:#555;
+            margin-bottom:15px;
+        }
+
+        .card a{
+            display:inline-block;
+            background:#0099cc;
+            color:white;
+            padding:10px 20px;
+            text-decoration:none;
+            border-radius:5px;
+        }
+
+        .card a:hover{
+            background:#0077aa;
+        }
+
+        /* Statistics */
+
+        .statistics{
+            display:grid;
+            grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+            gap:20px;
+            margin-top:20px;
+        }
+
+        .stat-box{
+            background:#ffffff;
+            padding:25px;
+            border-radius:10px;
+            text-align:center;
+            box-shadow:0 5px 15px rgba(0,0,0,.1);
+        }
+
+        .stat-box h2{
+            color:#0099cc;
+            font-size:40px;
+        }
+
+        .stat-box p{
+            color:#555;
+            margin-top:10px;
+        }
+
+        footer{
+            text-align:center;
+            margin-top:40px;
+            color:#666;
+        }
+
+        @media(max-width:768px){
+
+            .sidebar{
+                width:100%;
+                height:auto;
+                position:relative;
+            }
+
+            .main{
+                margin-left:0;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+<!-- Sidebar -->
+
+<div class="sidebar">
+
+    <h2>MediVision AI</h2>
+
+    <ul>
+
+        <li>
+            <a href="dashboard.html">
+                <i class="fas fa-home"></i> Dashboard
+            </a>
+        </li>
+
+        <li>
+            <a href="predict.html">
+                <i class="fas fa-stethoscope"></i> Disease Prediction
+            </a>
+        </li>
+
+        <li>
+            <a href="upload.html">
+                <i class="fas fa-image"></i> Image Analysis
+            </a>
+        </li>
+
+        <li>
+            <a href="result.html">
+                <i class="fas fa-file-medical"></i> Reports
+            </a>
+        </li>
+
+        <li>
+            <a href="contact.html">
+                <i class="fas fa-phone"></i> Contact
+            </a>
+        </li>
+
+        <li>
+            <a href="index.html">
+                <i class="fas fa-sign-out-alt"></i> Logout
+            </a>
+        </li>
+
+    </ul>
+
+</div>
+
+<!-- Main -->
+
+<div class="main">
+
+    <div class="header">
+
+        <h1>Welcome to MediVision AI</h1>
+
+        <p>
+            Smart Disease Detection & Treatment Assistant Dashboard
+        </p>
+
+    </div>
+
+    <!-- Cards -->
+
+    <div class="cards">
+
+        <div class="card">
+
+            <i class="fas fa-stethoscope"></i>
+
+            <h3>Disease Prediction</h3>
+
+            <p>
+
+                Predict diseases using your symptoms.
+
+            </p>
+
+            <a href="predict.html">
+
+                Open
+
+            </a>
+
+        </div>
+
+        <div class="card">
+
+            <i class="fas fa-x-ray"></i>
+
+            <h3>Medical Image Analysis</h3>
+
+            <p>
+
+                Upload X-ray or skin images.
+
+            </p>
+
+            <a href="upload.html">
+
+                Upload
+
+            </a>
+
+        </div>
+
+        <div class="card">
+
+            <i class="fas fa-file-medical"></i>
+
+            <h3>Patient Reports</h3>
+
+            <p>
+
+                View diagnosis reports.
+
+            </p>
+
+            <a href="result.html">
+
+                View
+
+            </a>
+
+        </div>
+
+        <div class="card">
+
+            <i class="fas fa-user-md"></i>
+
+            <h3>Doctor Support</h3>
+
+            <p>
+
+                Get treatment guidance.
+
+            </p>
+
+            <a href="contact.html">
+
+                Contact
+
+            </a>
+
+        </div>
+
+    </div>
+
+    <!-- Statistics -->
+
+    <div class="statistics">
+
+        <div class="stat-box">
+
+            <h2>50+</h2>
+
+            <p>Diseases Covered</p>
+
+        </div>
+
+        <div class="stat-box">
+
+            <h2>95%</h2>
+
+            <p>Prediction Accuracy</p>
+
+        </div>
+
+        <div class="stat-box">
+
+            <h2>1000+</h2>
+
+            <p>Predictions Completed</p>
+
+        </div>
+
+        <div class="stat-box">
+
+            <h2>24/7</h2>
+
+            <p>Healthcare Support</p>
+
+        </div>
+
+    </div>
+
+    <footer>
+
+        <p>
+
+            © 2026 MediVision AI - Smart Disease Detection & Treatment Assistant
+
+        </p>
+
+    </footer>
+
+</div>
+
+</body>
+
+</html>
+
+<div class="card">
+
+    <i class="fas fa-history"></i>
+
+    <h3>Prediction History</h3>
+
+    <p>View all previous predictions.</p>
+
+    <a href="/history">Open</a>
+
+</div>

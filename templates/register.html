@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>MediVision AI | Register</title>
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <!-- Main CSS -->
+    <link rel="stylesheet" href="css/style.css">
+
+    <style>
+
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+            font-family:Arial, Helvetica, sans-serif;
+        }
+
+        body{
+
+            background:linear-gradient(135deg,#0077b6,#00b4d8);
+
+            display:flex;
+            justify-content:center;
+            align-items:center;
+
+            min-height:100vh;
+
+            padding:20px;
+        }
+
+        .register-container{
+
+            width:450px;
+
+            background:#ffffff;
+
+            border-radius:15px;
+
+            padding:40px;
+
+            box-shadow:0 10px 30px rgba(0,0,0,.25);
+
+        }
+
+        .logo{
+
+            text-align:center;
+
+            font-size:35px;
+
+            color:#0099cc;
+
+            margin-bottom:10px;
+        }
+
+        .logo i{
+
+            color:red;
+        }
+
+        h2{
+
+            text-align:center;
+
+            color:#003366;
+
+            margin-bottom:8px;
+        }
+
+        .subtitle{
+
+            text-align:center;
+
+            color:#666;
+
+            margin-bottom:30px;
+        }
+
+        .input-box{
+
+            position:relative;
+
+            margin-bottom:18px;
+        }
+
+        .input-box i{
+
+            position:absolute;
+
+            left:15px;
+
+            top:15px;
+
+            color:#0099cc;
+        }
+
+        .input-box input{
+
+            width:100%;
+
+            padding:14px 14px 14px 45px;
+
+            border:1px solid #cccccc;
+
+            border-radius:8px;
+
+            outline:none;
+
+            font-size:15px;
+        }
+
+        .input-box input:focus{
+
+            border:2px solid #0099cc;
+        }
+
+        .register-btn{
+
+            width:100%;
+
+            padding:15px;
+
+            border:none;
+
+            background:#0099cc;
+
+            color:white;
+
+            font-size:17px;
+
+            border-radius:8px;
+
+            cursor:pointer;
+
+            transition:.3s;
+        }
+
+        .register-btn:hover{
+
+            background:#0077aa;
+        }
+
+        .login-link{
+
+            margin-top:25px;
+
+            text-align:center;
+
+            color:#555;
+        }
+
+        .login-link a{
+
+            color:#0099cc;
+
+            text-decoration:none;
+
+            font-weight:bold;
+        }
+
+        .back-home{
+
+            margin-top:15px;
+
+            text-align:center;
+        }
+
+        .back-home a{
+
+            text-decoration:none;
+
+            color:#003366;
+        }
+
+        @media(max-width:500px){
+
+            .register-container{
+
+                width:100%;
+
+                padding:25px;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+<div class="register-container">
+
+    <div class="logo">
+
+        <i class="fa-solid fa-heart-pulse"></i>
+
+    </div>
+
+    <h2>Create Account</h2>
+
+    <p class="subtitle">
+
+        Register to use MediVision AI
+
+    </p>
+
+    <form id="registerForm" action="login.html" method="get">
+
+        <div class="input-box">
+
+            <i class="fa-solid fa-user"></i>
+
+            <input
+                type="text"
+                id="fullname"
+                placeholder="Full Name"
+                required>
+
+        </div>
+
+        <div class="input-box">
+
+            <i class="fa-solid fa-envelope"></i>
+
+            <input
+                type="email"
+                id="email"
+                placeholder="Email Address"
+                required>
+
+        </div>
+
+        <div class="input-box">
+
+            <i class="fa-solid fa-phone"></i>
+
+            <input
+                type="tel"
+                id="mobile"
+                placeholder="Mobile Number"
+                maxlength="10"
+                required>
+
+        </div>
+
+        <div class="input-box">
+
+            <i class="fa-solid fa-lock"></i>
+
+            <input
+                type="password"
+                id="password"
+                placeholder="Password"
+                required>
+
+        </div>
+
+        <div class="input-box">
+
+            <i class="fa-solid fa-lock"></i>
+
+            <input
+                type="password"
+                id="confirmPassword"
+                placeholder="Confirm Password"
+                required>
+
+        </div>
+
+        <button
+            type="submit"
+            class="register-btn">
+
+            Register
+
+        </button>
+
+    </form>
+
+    <div class="login-link">
+
+        Already have an account?
+
+        <a href="login.html">
+
+            Login
+
+        </a>
+
+    </div>
+
+    <div class="back-home">
+
+        <a href="index.html">
+
+            ← Back to Home
+
+        </a>
+
+    </div>
+
+</div>
+
+<script>
+
+const form=document.getElementById("registerForm");
+
+form.addEventListener("submit",function(e){
+
+    e.preventDefault();
+
+    let fullname=document.getElementById("fullname").value.trim();
+
+    let email=document.getElementById("email").value.trim();
+
+    let mobile=document.getElementById("mobile").value.trim();
+
+    let password=document.getElementById("password").value;
+
+    let confirmPassword=document.getElementById("confirmPassword").value;
+
+    if(fullname===""){
+
+        alert("Please enter your full name.");
+
+        return;
+    }
+
+    if(email===""){
+
+        alert("Please enter your email.");
+
+        return;
+    }
+
+    if(mobile.length!==10){
+
+        alert("Enter a valid 10-digit mobile number.");
+
+        return;
+    }
+
+    if(password.length<6){
+
+        alert("Password must contain at least 6 characters.");
+
+        return;
+    }
+
+    if(password!==confirmPassword){
+
+        alert("Passwords do not match.");
+
+        return;
+    }
+
+    alert("Registration Successful!");
+
+    window.location.href="login.html";
+
+});
+
+</script>
+
+</body>
+
+</html>

@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>MediVision AI | Disease Prediction</title>
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <style>
+
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+            font-family:Arial, Helvetica, sans-serif;
+        }
+
+        body{
+            background:#f4f8fc;
+        }
+
+        header{
+            background:#003366;
+            color:white;
+            padding:20px;
+            text-align:center;
+        }
+
+        .container{
+
+            width:90%;
+            max-width:900px;
+
+            margin:40px auto;
+
+            background:white;
+
+            padding:30px;
+
+            border-radius:12px;
+
+            box-shadow:0 5px 15px rgba(0,0,0,0.15);
+        }
+
+        h2{
+            text-align:center;
+            color:#003366;
+            margin-bottom:25px;
+        }
+
+        .form-group{
+
+            margin-bottom:20px;
+        }
+
+        label{
+
+            display:block;
+
+            margin-bottom:8px;
+
+            font-weight:bold;
+
+            color:#003366;
+        }
+
+        input,
+        select{
+
+            width:100%;
+
+            padding:12px;
+
+            border:1px solid #ccc;
+
+            border-radius:6px;
+
+            font-size:16px;
+        }
+
+        input:focus,
+        select:focus{
+
+            border:2px solid #0099cc;
+
+            outline:none;
+        }
+
+        .btn{
+
+            width:100%;
+
+            padding:15px;
+
+            background:#0099cc;
+
+            color:white;
+
+            border:none;
+
+            border-radius:6px;
+
+            font-size:18px;
+
+            cursor:pointer;
+
+            transition:.3s;
+        }
+
+        .btn:hover{
+
+            background:#0077aa;
+        }
+
+        .result{
+
+            display:none;
+
+            margin-top:30px;
+
+            background:#e8f7ff;
+
+            border-left:6px solid #0099cc;
+
+            padding:20px;
+
+            border-radius:8px;
+        }
+
+        .result h3{
+
+            color:#003366;
+            margin-bottom:10px;
+        }
+
+        .result p{
+
+            margin:8px 0;
+            color:#444;
+        }
+
+        .back{
+
+            display:inline-block;
+
+            margin-top:25px;
+
+            text-decoration:none;
+
+            color:#003366;
+
+            font-weight:bold;
+        }
+
+        footer{
+
+            margin-top:40px;
+
+            text-align:center;
+
+            padding:20px;
+
+            background:#003366;
+
+            color:white;
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+<header>
+
+    <h1>MediVision AI</h1>
+
+    <p>Smart Disease Detection & Treatment Assistant</p>
+
+</header>
+
+<div class="container">
+
+    <h2>Disease Prediction</h2>
+
+    <form id="predictionForm">
+
+        <div class="form-group">
+
+            <label>Patient Name</label>
+
+            <input
+                type="text"
+                id="name"
+                placeholder="Enter your name"
+                required>
+
+        </div>
+
+        <div class="form-group">
+
+            <label>Age</label>
+
+            <input
+                type="number"
+                id="age"
+                min="1"
+                max="120"
+                placeholder="Enter age"
+                required>
+
+        </div>
+
+        <div class="form-group">
+
+            <label>Gender</label>
+
+            <select id="gender" required>
+
+                <option value="">Select Gender</option>
+
+                <option>Male</option>
+
+                <option>Female</option>
+
+                <option>Other</option>
+
+            </select>
+
+        </div>
+
+        <div class="form-group">
+
+            <label>Select Main Symptom</label>
+
+            <select id="symptom" required>
+
+                <option value="">Choose Symptom</option>
+
+                <option>Fever</option>
+
+                <option>Cough</option>
+
+                <option>Headache</option>
+
+                <option>Chest Pain</option>
+
+                <option>Stomach Pain</option>
+
+                <option>Vomiting</option>
+
+                <option>Diarrhea</option>
+
+                <option>Shortness of Breath</option>
+
+                <option>Skin Rash</option>
+
+                <option>Joint Pain</option>
+
+            </select>
+
+        </div>
+
+        <div class="form-group">
+
+            <label>Additional Symptoms</label>
+
+            <input
+                type="text"
+                id="additional"
+                placeholder="Example: Body pain, sore throat">
+
+        </div>
+
+        <button class="btn" type="submit">
+
+            Predict Disease
+
+        </button>
+
+    </form>
+
+    <div class="result" id="resultBox">
+
+        <h3>Prediction Result</h3>
+
+        <p id="patientName"></p>
+
+        <p id="predictedDisease"></p>
+
+        <p id="doctorType"></p>
+
+        <p id="advice"></p>
+
+    </div>
+
+    <a href="dashboard.html" class="back">
+
+        ← Back to Dashboard
+
+    </a>
+
+</div>
+
+<footer>
+
+    © 2026 MediVision AI | Smart Disease Detection & Treatment Assistant
+
+</footer>
+
+<script>
+
+document.getElementById("predictionForm").addEventListener("submit",function(e){
+
+    e.preventDefault();
+
+    let name=document.getElementById("name").value;
+
+    let symptom=document.getElementById("symptom").value;
+
+    let disease="";
+    let doctor="";
+    let advice="";
+
+    switch(symptom){
+
+        case "Fever":
+
+            disease="Possible Viral Fever";
+
+            doctor="General Physician";
+
+            advice="Drink plenty of fluids, take adequate rest, and seek medical advice if the fever persists.";
+
+            break;
+
+        case "Cough":
+
+            disease="Possible Common Cold";
+
+            doctor="General Physician";
+
+            advice="Stay hydrated and consult a doctor if symptoms worsen.";
+
+            break;
+
+        case "Headache":
+
+            disease="Possible Migraine";
+
+            doctor="Neurologist";
+
+            advice="Rest in a quiet place and consult a doctor if headaches are severe or frequent.";
+
+            break;
+
+        case "Chest Pain":
+
+            disease="Possible Heart Condition";
+
+            doctor="Cardiologist";
+
+            advice="Seek emergency medical attention immediately.";
+
+            break;
+
+        case "Stomach Pain":
+
+            disease="Possible Gastritis";
+
+            doctor="Gastroenterologist";
+
+            advice="Avoid spicy foods and consult a specialist if pain continues.";
+
+            break;
+
+        case "Vomiting":
+
+            disease="Possible Food Poisoning";
+
+            doctor="General Physician";
+
+            advice="Stay hydrated and seek medical care if vomiting is severe.";
+
+            break;
+
+        case "Diarrhea":
+
+            disease="Possible Gastroenteritis";
+
+            doctor="General Physician";
+
+            advice="Drink oral rehydration solution and consult a doctor if symptoms persist.";
+
+            break;
+
+        case "Shortness of Breath":
+
+            disease="Possible Respiratory Condition";
+
+            doctor="Pulmonologist";
+
+            advice="Seek urgent medical evaluation.";
+
+            break;
+
+        case "Skin Rash":
+
+            disease="Possible Skin Allergy";
+
+            doctor="Dermatologist";
+
+            advice="Avoid scratching and consult a dermatologist.";
+
+            break;
+
+        case "Joint Pain":
+
+            disease="Possible Arthritis";
+
+            doctor="Orthopedic Specialist";
+
+            advice="Consult an orthopedic specialist for evaluation.";
+
+            break;
+
+        default:
+
+            disease="No Prediction";
+
+            doctor="-";
+
+            advice="Please select a symptom.";
+
+    }
+
+    document.getElementById("patientName").innerHTML="<strong>Patient:</strong> "+name;
+
+    document.getElementById("predictedDisease").innerHTML="<strong>Predicted Disease:</strong> "+disease;
+
+    document.getElementById("doctorType").innerHTML="<strong>Recommended Specialist:</strong> "+doctor;
+
+    document.getElementById("advice").innerHTML="<strong>General Advice:</strong> "+advice;
+
+    document.getElementById("resultBox").style.display="block";
+
+});
+
+</script>
+
+</body>
+
+</html>
+
+{% if result %}
+
+<div class="result">
+
+    <h3>Prediction Result</h3>
+
+    <p><strong>Disease:</strong> {{ result.disease }}</p>
+
+    <p><strong>Recommended Doctor:</strong> {{ result.doctor }}</p>
+
+    <p><strong>Medicine:</strong> {{ result.medicine }}</p>
+
+    <p><strong>Precaution:</strong> {{ result.precaution }}</p>
+
+</div>
+
+{% endif %}
+
+{% if result %}
+
+<div class="result">
+
+    {% if result.success %}
+
+    <h3>AI Prediction Result</h3>
+
+    <p><strong>Disease:</strong> {{ result.disease }}</p>
+
+    <p><strong>Recommended Doctor:</strong> {{ result.doctor }}</p>
+
+    <p><strong>Advice:</strong> {{ result.advice }}</p>
+
+    {% else %}
+
+    <p>{{ result.message }}</p>
+
+    {% endif %}
+
+</div>
+
+{% endif %}

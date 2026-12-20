@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>MediVision AI | Medical Image Upload</title>
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <style>
+
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+            font-family:Arial, Helvetica, sans-serif;
+        }
+
+        body{
+            background:#f4f8fc;
+        }
+
+        header{
+            background:#003366;
+            color:white;
+            text-align:center;
+            padding:20px;
+        }
+
+        .container{
+
+            width:90%;
+            max-width:800px;
+
+            margin:40px auto;
+
+            background:white;
+
+            padding:30px;
+
+            border-radius:12px;
+
+            box-shadow:0 5px 15px rgba(0,0,0,.15);
+
+        }
+
+        h2{
+
+            text-align:center;
+
+            color:#003366;
+
+            margin-bottom:25px;
+        }
+
+        .form-group{
+
+            margin-bottom:20px;
+        }
+
+        label{
+
+            display:block;
+
+            margin-bottom:8px;
+
+            font-weight:bold;
+
+            color:#003366;
+        }
+
+        input,
+        select{
+
+            width:100%;
+
+            padding:12px;
+
+            border:1px solid #ccc;
+
+            border-radius:6px;
+
+            font-size:16px;
+        }
+
+        input:focus,
+        select:focus{
+
+            outline:none;
+
+            border:2px solid #0099cc;
+        }
+
+        .preview{
+
+            margin-top:20px;
+
+            text-align:center;
+        }
+
+        .preview img{
+
+            width:300px;
+
+            max-width:100%;
+
+            border-radius:10px;
+
+            border:2px solid #0099cc;
+
+            display:none;
+        }
+
+        .btn{
+
+            width:100%;
+
+            padding:15px;
+
+            background:#0099cc;
+
+            color:white;
+
+            border:none;
+
+            border-radius:6px;
+
+            cursor:pointer;
+
+            font-size:18px;
+
+            transition:.3s;
+        }
+
+        .btn:hover{
+
+            background:#0077aa;
+        }
+
+        .result{
+
+            display:none;
+
+            margin-top:30px;
+
+            background:#eaf8ff;
+
+            border-left:6px solid #0099cc;
+
+            padding:20px;
+
+            border-radius:8px;
+        }
+
+        .result h3{
+
+            color:#003366;
+
+            margin-bottom:15px;
+        }
+
+        .result p{
+
+            margin:8px 0;
+
+            color:#444;
+        }
+
+        .back{
+
+            display:inline-block;
+
+            margin-top:25px;
+
+            color:#003366;
+
+            text-decoration:none;
+
+            font-weight:bold;
+        }
+
+        footer{
+
+            margin-top:40px;
+
+            background:#003366;
+
+            color:white;
+
+            text-align:center;
+
+            padding:18px;
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+<header>
+
+    <h1>MediVision AI</h1>
+
+    <p>Medical Image Disease Detection</p>
+
+</header>
+
+<div class="container">
+
+    <h2>Upload Medical Image</h2>
+
+    <form id="uploadForm">
+
+        <div class="form-group">
+
+            <label>Patient Name</label>
+
+            <input
+                type="text"
+                id="patientName"
+                placeholder="Enter Patient Name"
+                required>
+
+        </div>
+
+        <div class="form-group">
+
+            <label>Select Scan Type</label>
+
+            <select id="scanType" required>
+
+                <option value="">Choose Scan Type</option>
+
+                <option>X-Ray</option>
+
+                <option>CT Scan</option>
+
+                <option>MRI Scan</option>
+
+                <option>Skin Image</option>
+
+            </select>
+
+        </div>
+
+        <div class="form-group">
+
+            <label>Select Medical Image</label>
+
+            <input
+                type="file"
+                id="imageFile"
+                accept="image/*"
+                required>
+
+        </div>
+
+        <div class="preview">
+
+            <img id="previewImage" alt="Preview">
+
+        </div>
+
+        <br>
+
+        <button
+            type="submit"
+            class="btn">
+
+            Analyze Image
+
+        </button>
+
+    </form>
+
+    <div class="result" id="resultBox">
+
+        <h3>Analysis Result</h3>
+
+        <p id="patient"></p>
+
+        <p id="scan"></p>
+
+        <p id="prediction"></p>
+
+        <p id="confidence"></p>
+
+        <p id="doctor"></p>
+
+        <p id="advice"></p>
+
+    </div>
+
+    <a href="dashboard.html" class="back">
+
+        ← Back to Dashboard
+
+    </a>
+
+</div>
+
+<footer>
+
+    © 2026 MediVision AI
+
+</footer>
+
+<script>
+
+const imageInput=document.getElementById("imageFile");
+
+const preview=document.getElementById("previewImage");
+
+imageInput.addEventListener("change",function(){
+
+    const file=this.files[0];
+
+    if(file){
+
+        preview.src=URL.createObjectURL(file);
+
+        preview.style.display="block";
+
+    }
+
+});
+
+document.getElementById("uploadForm").addEventListener("submit",function(e){
+
+    e.preventDefault();
+
+    let patient=document.getElementById("patientName").value;
+
+    let scan=document.getElementById("scanType").value;
+
+    let disease="";
+    let confidence="";
+    let doctor="";
+    let advice="";
+
+    if(scan==="X-Ray"){
+
+        disease="Possible Pneumonia";
+
+        confidence="94%";
+
+        doctor="Pulmonologist";
+
+        advice="Please consult a pulmonologist for confirmation.";
+
+    }
+
+    else if(scan==="CT Scan"){
+
+        disease="Possible Brain Tumor";
+
+        confidence="91%";
+
+        doctor="Neurologist";
+
+        advice="MRI and specialist consultation recommended.";
+
+    }
+
+    else if(scan==="MRI Scan"){
+
+        disease="Possible Ligament Injury";
+
+        confidence="93%";
+
+        doctor="Orthopedic Specialist";
+
+        advice="Visit an orthopedic doctor.";
+
+    }
+
+    else if(scan==="Skin Image"){
+
+        disease="Possible Skin Allergy";
+
+        confidence="96%";
+
+        doctor="Dermatologist";
+
+        advice="Consult a dermatologist for diagnosis.";
+
+    }
+
+    document.getElementById("patient").innerHTML="<b>Patient :</b> "+patient;
+
+    document.getElementById("scan").innerHTML="<b>Scan Type :</b> "+scan;
+
+    document.getElementById("prediction").innerHTML="<b>Predicted Disease :</b> "+disease;
+
+    document.getElementById("confidence").innerHTML="<b>Confidence :</b> "+confidence;
+
+    document.getElementById("doctor").innerHTML="<b>Recommended Doctor :</b> "+doctor;
+
+    document.getElementById("advice").innerHTML="<b>Advice :</b> "+advice;
+
+    document.getElementById("resultBox").style.display="block";
+
+});
+
+</script>
+
+</body>
+
+</html>
+
+{% if result %}
+
+<div class="result">
+
+    <h3>AI Analysis Result</h3>
+
+    <p><strong>Predicted Disease:</strong> {{ result.disease }}</p>
+
+    <p><strong>Confidence:</strong> {{ result.confidence }}</p>
+
+    <p><strong>Recommended Doctor:</strong> {{ result.doctor }}</p>
+
+    <p><strong>Advice:</strong> {{ result.advice }}</p>
+
+</div>
+
+{% endif %}

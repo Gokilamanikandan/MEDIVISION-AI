@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>MediVision AI | Contact Us</title>
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <style>
+
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+            font-family:Arial, Helvetica, sans-serif;
+        }
+
+        body{
+            background:#f4f8fc;
+        }
+
+        header{
+
+            background:#003366;
+            color:white;
+            text-align:center;
+            padding:25px;
+        }
+
+        header h1{
+            font-size:35px;
+        }
+
+        header p{
+            margin-top:10px;
+        }
+
+        .container{
+
+            width:90%;
+            max-width:1100px;
+
+            margin:40px auto;
+
+            display:grid;
+            grid-template-columns:1fr 1fr;
+
+            gap:30px;
+        }
+
+        .contact-info{
+
+            background:white;
+
+            padding:30px;
+
+            border-radius:10px;
+
+            box-shadow:0 5px 15px rgba(0,0,0,.15);
+        }
+
+        .contact-info h2{
+
+            color:#003366;
+
+            margin-bottom:20px;
+        }
+
+        .info{
+
+            display:flex;
+
+            align-items:center;
+
+            margin:25px 0;
+        }
+
+        .info i{
+
+            width:55px;
+            height:55px;
+
+            line-height:55px;
+
+            text-align:center;
+
+            border-radius:50%;
+
+            background:#0099cc;
+
+            color:white;
+
+            font-size:22px;
+
+            margin-right:20px;
+        }
+
+        .info h3{
+
+            color:#003366;
+
+            margin-bottom:5px;
+        }
+
+        .info p{
+
+            color:#555;
+        }
+
+        .contact-form{
+
+            background:white;
+
+            padding:30px;
+
+            border-radius:10px;
+
+            box-shadow:0 5px 15px rgba(0,0,0,.15);
+        }
+
+        .contact-form h2{
+
+            color:#003366;
+
+            margin-bottom:20px;
+        }
+
+        .input-box{
+
+            margin-bottom:18px;
+        }
+
+        .input-box input,
+        .input-box textarea{
+
+            width:100%;
+
+            padding:14px;
+
+            border:1px solid #ccc;
+
+            border-radius:6px;
+
+            outline:none;
+
+            font-size:15px;
+        }
+
+        .input-box input:focus,
+        .input-box textarea:focus{
+
+            border:2px solid #0099cc;
+        }
+
+        button{
+
+            width:100%;
+
+            padding:15px;
+
+            background:#0099cc;
+
+            color:white;
+
+            border:none;
+
+            border-radius:6px;
+
+            font-size:18px;
+
+            cursor:pointer;
+
+            transition:.3s;
+        }
+
+        button:hover{
+
+            background:#0077aa;
+        }
+
+        .back{
+
+            text-align:center;
+
+            margin-top:20px;
+        }
+
+        .back a{
+
+            text-decoration:none;
+
+            color:#003366;
+
+            font-weight:bold;
+        }
+
+        footer{
+
+            margin-top:40px;
+
+            background:#003366;
+
+            color:white;
+
+            text-align:center;
+
+            padding:18px;
+        }
+
+        @media(max-width:768px){
+
+            .container{
+
+                grid-template-columns:1fr;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+<header>
+
+    <h1>MediVision AI</h1>
+
+    <p>Smart Disease Detection & Treatment Assistant</p>
+
+</header>
+
+<div class="container">
+
+    <!-- Contact Information -->
+
+    <div class="contact-info">
+
+        <h2>Contact Information</h2>
+
+        <div class="info">
+
+            <i class="fas fa-map-marker-alt"></i>
+
+            <div>
+
+                <h3>Address</h3>
+
+                <p>123 Health Street, Chennai, Tamil Nadu, India</p>
+
+            </div>
+
+        </div>
+
+        <div class="info">
+
+            <i class="fas fa-phone"></i>
+
+            <div>
+
+                <h3>Phone</h3>
+
+                <p>+91 98765 43210</p>
+
+            </div>
+
+        </div>
+
+        <div class="info">
+
+            <i class="fas fa-envelope"></i>
+
+            <div>
+
+                <h3>Email</h3>
+
+                <p>support@medivisionai.com</p>
+
+            </div>
+
+        </div>
+
+        <div class="info">
+
+            <i class="fas fa-clock"></i>
+
+            <div>
+
+                <h3>Working Hours</h3>
+
+                <p>Monday - Saturday : 9:00 AM - 6:00 PM</p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- Contact Form -->
+
+    <div class="contact-form">
+
+        <h2>Send Message</h2>
+
+        <form id="contactForm">
+
+            <div class="input-box">
+
+                <input
+                    type="text"
+                    id="name"
+                    placeholder="Full Name"
+                    required>
+
+            </div>
+
+            <div class="input-box">
+
+                <input
+                    type="email"
+                    id="email"
+                    placeholder="Email Address"
+                    required>
+
+            </div>
+
+            <div class="input-box">
+
+                <input
+                    type="text"
+                    id="subject"
+                    placeholder="Subject"
+                    required>
+
+            </div>
+
+            <div class="input-box">
+
+                <textarea
+                    id="message"
+                    rows="6"
+                    placeholder="Type your message..."
+                    required></textarea>
+
+            </div>
+
+            <button type="submit">
+
+                <i class="fas fa-paper-plane"></i>
+
+                Send Message
+
+            </button>
+
+        </form>
+
+        <div class="back">
+
+            <a href="dashboard.html">
+
+                ← Back to Dashboard
+
+            </a>
+
+        </div>
+
+    </div>
+
+</div>
+
+<footer>
+
+    <p>
+
+        © 2026 MediVision AI - Smart Disease Detection & Treatment Assistant
+
+    </p>
+
+</footer>
+
+<script>
+
+document.getElementById("contactForm").addEventListener("submit",function(e){
+
+    e.preventDefault();
+
+    let name=document.getElementById("name").value.trim();
+
+    let email=document.getElementById("email").value.trim();
+
+    let subject=document.getElementById("subject").value.trim();
+
+    let message=document.getElementById("message").value.trim();
+
+    if(name==="" || email==="" || subject==="" || message===""){
+
+        alert("Please fill all fields.");
+
+        return;
+
+    }
+
+    alert("Your message has been sent successfully!");
+
+    document.getElementById("contactForm").reset();
+
+});
+
+</script>
+
+</body>
+
+</html>
